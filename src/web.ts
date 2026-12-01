@@ -3,17 +3,11 @@ import { WebPlugin } from '@capacitor/core';
 import type {
   AppAttestCapabilities,
   AppAttestPlugin,
-  AttestKeyOptions,
-  AttestKeyResult,
   CreateAssertionOptions,
   CreateAssertionResult,
   CreateAttestationOptions,
   CreateAttestationResult,
   DeviceCheckTokenResult,
-  GenerateAssertionOptions,
-  GenerateAssertionResult,
-  GenerateKeyOptions,
-  GenerateKeyResult,
   GetStoredKeyIdResult,
   IsSupportedResult,
   OperationResult,
@@ -103,25 +97,5 @@ export class AppAttestWeb extends WebPlugin implements AppAttestPlugin {
   async clearStoredKeyId(): Promise<OperationResult> {
     localStorage.removeItem(STORAGE_KEY);
     return { success: true };
-  }
-
-  async generateKey(options?: GenerateKeyOptions): Promise<GenerateKeyResult> {
-    return this.prepare(options);
-  }
-
-  async attestKey(options: AttestKeyOptions): Promise<AttestKeyResult> {
-    const result = await this.createAttestation(options);
-    return {
-      ...result,
-      attestation: result.token,
-    };
-  }
-
-  async generateAssertion(options: GenerateAssertionOptions): Promise<GenerateAssertionResult> {
-    const result = await this.createAssertion(options);
-    return {
-      ...result,
-      assertion: result.token,
-    };
   }
 }

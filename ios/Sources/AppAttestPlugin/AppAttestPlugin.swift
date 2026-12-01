@@ -14,9 +14,6 @@ public class AppAttestPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "prepare", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "createAttestation", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "createAssertion", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "generateKey", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "attestKey", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "generateAssertion", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "storeKeyId", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getStoredKeyId", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "clearStoredKeyId", returnType: CAPPluginReturnPromise)
@@ -89,7 +86,7 @@ public class AppAttestPlugin: CAPPlugin, CAPBridgedPlugin {
         generateAssertion(call)
     }
 
-    @objc func generateKey(_ call: CAPPluginCall) {
+    private func generateKey(_ call: CAPPluginCall) {
         do {
             try validateSupport()
 
@@ -113,7 +110,7 @@ public class AppAttestPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    @objc func attestKey(_ call: CAPPluginCall) {
+    private func attestKey(_ call: CAPPluginCall) {
         do {
             try validateSupport()
             let keyId = try keyId(from: call)
@@ -144,7 +141,7 @@ public class AppAttestPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    @objc func generateAssertion(_ call: CAPPluginCall) {
+    private func generateAssertion(_ call: CAPPluginCall) {
         do {
             try validateSupport()
             let keyId = try keyId(from: call)

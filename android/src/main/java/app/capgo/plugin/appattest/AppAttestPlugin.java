@@ -88,8 +88,7 @@ public class AppAttestPlugin extends Plugin {
         generateAssertion(call);
     }
 
-    @PluginMethod
-    public void generateKey(PluginCall call) {
+    private void generateKey(PluginCall call) {
         if (!implementation.isSupported(getContext())) {
             call.reject("Play Integrity is not supported on this device");
             return;
@@ -103,8 +102,7 @@ public class AppAttestPlugin extends Plugin {
         });
     }
 
-    @PluginMethod
-    public void attestKey(PluginCall call) {
+    private void attestKey(PluginCall call) {
         String keyId = call.getString("keyId");
         String challenge = call.getString("challenge");
 
@@ -121,8 +119,7 @@ public class AppAttestPlugin extends Plugin {
         requestStandardIntegrityToken(call, keyId, challenge, "attestation", true);
     }
 
-    @PluginMethod
-    public void generateAssertion(PluginCall call) {
+    private void generateAssertion(PluginCall call) {
         String keyId = call.getString("keyId");
         String payload = call.getString("payload");
 
@@ -249,7 +246,7 @@ public class AppAttestPlugin extends Plugin {
             return;
         }
 
-        call.reject("Unknown Android keyId. Call generateKey() or storeKeyId() first to prepare a native Play Integrity provider.");
+        call.reject("Unknown Android keyId. Call prepare() or storeKeyId() first to prepare a native Play Integrity provider.");
     }
 
     private void prepareProvider(PluginCall call, String keyId, ProviderReadyCallback callback) {
