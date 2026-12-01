@@ -4,7 +4,6 @@ import type {
   AppAttestCapabilities,
   AppAttestPlugin,
   AttestKeyOptions,
-  AttestKeyResult,
   AttestationFormat,
   AttestationPlatform,
   CreateAssertionOptions,
@@ -12,9 +11,6 @@ import type {
   CreateAttestationOptions,
   CreateAttestationResult,
   GenerateAssertionOptions,
-  GenerateAssertionResult,
-  GenerateKeyOptions,
-  GenerateKeyResult,
   GetStoredKeyIdResult,
   IsSupportedResult,
   OperationResult,
@@ -51,9 +47,6 @@ interface NativeAppAttestPlugin {
   prepare(options?: PrepareOptions): Promise<NativeGenerateKeyResult>;
   createAttestation(options: AttestKeyOptions): Promise<NativeAttestKeyResult>;
   createAssertion(options: GenerateAssertionOptions): Promise<NativeGenerateAssertionResult>;
-  generateKey(options?: PrepareOptions): Promise<NativeGenerateKeyResult>;
-  attestKey(options: AttestKeyOptions): Promise<NativeAttestKeyResult>;
-  generateAssertion(options: GenerateAssertionOptions): Promise<NativeGenerateAssertionResult>;
   getWidevineFingerprint(options?: WidevineFingerprintOptions): Promise<WidevineFingerprintResult>;
   getDeviceCheckToken(): Promise<DeviceCheckTokenResult>;
   storeKeyId(options: StoreKeyIdOptions): Promise<OperationResult>;
@@ -138,26 +131,6 @@ const createAssertion = async (options: CreateAssertionOptions): Promise<CreateA
   };
 };
 
-const generateKey = async (options?: GenerateKeyOptions): Promise<GenerateKeyResult> => {
-  return prepare(options);
-};
-
-const attestKey = async (options: AttestKeyOptions): Promise<AttestKeyResult> => {
-  const result = await createAttestation(options);
-  return {
-    ...result,
-    attestation: result.token,
-  };
-};
-
-const generateAssertion = async (options: GenerateAssertionOptions): Promise<GenerateAssertionResult> => {
-  const result = await createAssertion(options);
-  return {
-    ...result,
-    assertion: result.token,
-  };
-};
-
 const AppAttest: AppAttestPlugin = {
   isSupported,
   getCapabilities,
@@ -169,9 +142,6 @@ const AppAttest: AppAttestPlugin = {
   storeKeyId: (options) => AppAttestNative.storeKeyId(options),
   getStoredKeyId: () => AppAttestNative.getStoredKeyId(),
   clearStoredKeyId: () => AppAttestNative.clearStoredKeyId(),
-  generateKey,
-  attestKey,
-  generateAssertion,
 };
 
 export * from './definitions';

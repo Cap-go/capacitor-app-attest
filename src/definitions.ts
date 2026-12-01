@@ -33,11 +33,6 @@ export type AttestationFormat = 'apple-app-attest' | 'google-play-integrity-stan
  * - `prepare()`
  * - `createAttestation()`
  * - `createAssertion()`
- *
- * Legacy aliases are still available for compatibility:
- * - `generateKey()`
- * - `attestKey()`
- * - `generateAssertion()`
  */
 export interface AppAttestPlugin {
   /**
@@ -114,27 +109,6 @@ export interface AppAttestPlugin {
    * Clears stored/prepared key identifiers.
    */
   clearStoredKeyId(): Promise<OperationResult>;
-
-  /**
-   * Legacy alias for `prepare()`.
-   *
-   * @deprecated Use `prepare()`.
-   */
-  generateKey(options?: GenerateKeyOptions): Promise<GenerateKeyResult>;
-
-  /**
-   * Legacy alias for `createAttestation()`.
-   *
-   * @deprecated Use `createAttestation()`.
-   */
-  attestKey(options: AttestKeyOptions): Promise<AttestKeyResult>;
-
-  /**
-   * Legacy alias for `createAssertion()`.
-   *
-   * @deprecated Use `createAssertion()`.
-   */
-  generateAssertion(options: GenerateAssertionOptions): Promise<GenerateAssertionResult>;
 }
 
 export interface IsSupportedResult {
@@ -322,27 +296,9 @@ export interface DeviceCheckTokenResult {
   token: string;
 }
 
-export type GenerateKeyOptions = PrepareOptions;
-
-export type GenerateKeyResult = PrepareResult;
-
 export type AttestKeyOptions = CreateAttestationOptions;
 
-export interface AttestKeyResult extends CreateAttestationResult {
-  /**
-   * Legacy field equal to `token`.
-   */
-  attestation: string;
-}
-
 export type GenerateAssertionOptions = CreateAssertionOptions;
-
-export interface GenerateAssertionResult extends CreateAssertionResult {
-  /**
-   * Legacy field equal to `token`.
-   */
-  assertion: string;
-}
 
 export interface StoreKeyIdOptions {
   keyId: string;

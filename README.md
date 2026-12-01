@@ -78,12 +78,6 @@ Optional fraud-signal methods:
 - `getWidevineFingerprint()` (Android only, optional)
 - `getDeviceCheckToken()` (iOS only)
 
-Legacy aliases are still available for compatibility:
-
-- `generateKey()` => `prepare()`
-- `attestKey()` => `createAttestation()`
-- `generateAssertion()` => `createAssertion()`
-
 On both iOS and Android, results include:
 
 - `platform`: `ios` or `android`
@@ -98,14 +92,33 @@ The most complete doc is available here: https://capgo.app/docs/plugins/app-atte
 
 | Plugin version | Capacitor compatibility | Maintained |
 | -------------- | ----------------------- | ---------- |
-| v8.*.*         | v8.*.*                  | ✅          |
+| v9.*.* | v9.*.* | ✅ |
+| v8.*.* | v8.*.* | On demand |
 | v7.*.*         | v7.*.*                  | On demand  |
 | v6.*.*         | v6.*.*                  | ❌          |
 | v5.*.*         | v5.*.*                  | ❌          |
 
-> **Note:** The major version of this plugin follows the major version of Capacitor. Use the version that matches your Capacitor installation (for example, plugin v8 for Capacitor 8).
+> **Note:** The major version of this plugin follows the major version of Capacitor. Use the version that matches your Capacitor installation (for example, plugin v9 for Capacitor 9).
 
-## Install (Capacitor 8)
+## Migrating from v8 to v9
+
+v9 of `@capgo/capacitor-app-attest` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+
+```bash
+npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-app-attest@^9.0.0
+npx cap sync
+```
+
+Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
+
+APIs that were deprecated in v8 are removed in v9:
+
+- `generateKey()`: use `prepare()`.
+- `attestKey()`: use `createAttestation()` (read `token` instead of `attestation`).
+- `generateAssertion()`: use `createAssertion()` (read `token` instead of `assertion`).
+- Types `GenerateKeyOptions`, `GenerateKeyResult`, `AttestKeyResult` and `GenerateAssertionResult`: use `PrepareOptions`, `PrepareResult`, `CreateAttestationResult` and `CreateAssertionResult`.
+
+## Install (Capacitor 9)
 
 You can use our AI-Assisted Setup to install the plugin. Add the Capgo skills to your AI tool using the following command:
 
@@ -393,9 +406,6 @@ Assertion payload from app to backend:
 * [`storeKeyId(...)`](#storekeyid)
 * [`getStoredKeyId()`](#getstoredkeyid)
 * [`clearStoredKeyId()`](#clearstoredkeyid)
-* [`generateKey(...)`](#generatekey)
-* [`attestKey(...)`](#attestkey)
-* [`generateAssertion(...)`](#generateassertion)
 * [Interfaces](#interfaces)
 * [Type Aliases](#type-aliases)
 
@@ -410,11 +420,6 @@ Recommended methods:
 - `prepare()`
 - `createAttestation()`
 - `createAssertion()`
-
-Legacy aliases are still available for compatibility:
-- `generateKey()`
-- `attestKey()`
-- `generateAssertion()`
 
 ### isSupported()
 
@@ -591,57 +596,6 @@ Clears stored/prepared key identifiers.
 --------------------
 
 
-### generateKey(...)
-
-```typescript
-generateKey(options?: PrepareOptions | undefined) => Promise<GenerateKeyResult>
-```
-
-Legacy alias for `prepare()`.
-
-| Param         | Type                                                      |
-| ------------- | --------------------------------------------------------- |
-| **`options`** | <code><a href="#prepareoptions">PrepareOptions</a></code> |
-
-**Returns:** <code>Promise&lt;<a href="#prepareresult">PrepareResult</a>&gt;</code>
-
---------------------
-
-
-### attestKey(...)
-
-```typescript
-attestKey(options: AttestKeyOptions) => Promise<AttestKeyResult>
-```
-
-Legacy alias for `createAttestation()`.
-
-| Param         | Type                                                                          |
-| ------------- | ----------------------------------------------------------------------------- |
-| **`options`** | <code><a href="#createattestationoptions">CreateAttestationOptions</a></code> |
-
-**Returns:** <code>Promise&lt;<a href="#attestkeyresult">AttestKeyResult</a>&gt;</code>
-
---------------------
-
-
-### generateAssertion(...)
-
-```typescript
-generateAssertion(options: GenerateAssertionOptions) => Promise<GenerateAssertionResult>
-```
-
-Legacy alias for `createAssertion()`.
-
-| Param         | Type                                                                      |
-| ------------- | ------------------------------------------------------------------------- |
-| **`options`** | <code><a href="#createassertionoptions">CreateAssertionOptions</a></code> |
-
-**Returns:** <code>Promise&lt;<a href="#generateassertionresult">GenerateAssertionResult</a>&gt;</code>
-
---------------------
-
-
 ### Interfaces
 
 
@@ -790,20 +744,6 @@ Legacy alias for `createAssertion()`.
 | **`hasStoredKey`** | <code>boolean</code>        |
 
 
-#### AttestKeyResult
-
-| Prop              | Type                | Description                    |
-| ----------------- | ------------------- | ------------------------------ |
-| **`attestation`** | <code>string</code> | Legacy field equal to `token`. |
-
-
-#### GenerateAssertionResult
-
-| Prop            | Type                | Description                    |
-| --------------- | ------------------- | ------------------------------ |
-| **`assertion`** | <code>string</code> | Legacy field equal to `token`. |
-
-
 ### Type Aliases
 
 
@@ -815,26 +755,6 @@ Legacy alias for `createAssertion()`.
 #### AttestationFormat
 
 <code>'apple-app-attest' | 'google-play-integrity-standard' | 'web-fallback'</code>
-
-
-#### GenerateKeyOptions
-
-<code><a href="#prepareoptions">PrepareOptions</a></code>
-
-
-#### GenerateKeyResult
-
-<code><a href="#prepareresult">PrepareResult</a></code>
-
-
-#### AttestKeyOptions
-
-<code><a href="#createattestationoptions">CreateAttestationOptions</a></code>
-
-
-#### GenerateAssertionOptions
-
-<code><a href="#createassertionoptions">CreateAssertionOptions</a></code>
 
 </docgen-api>
 
