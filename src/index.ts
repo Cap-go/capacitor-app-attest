@@ -52,6 +52,7 @@ interface NativeAppAttestPlugin {
   storeKeyId(options: StoreKeyIdOptions): Promise<OperationResult>;
   getStoredKeyId(): Promise<GetStoredKeyIdResult>;
   clearStoredKeyId(): Promise<OperationResult>;
+  getPluginVersion(): Promise<{ version: string }>;
 }
 
 const AppAttestNative = registerPlugin<NativeAppAttestPlugin>('AppAttest', {
@@ -142,6 +143,7 @@ const AppAttest: AppAttestPlugin = {
   storeKeyId: (options) => AppAttestNative.storeKeyId(options),
   getStoredKeyId: () => AppAttestNative.getStoredKeyId(),
   clearStoredKeyId: () => AppAttestNative.clearStoredKeyId(),
+  getPluginVersion: () => AppAttestNative.getPluginVersion(),
 };
 
 export * from './definitions';

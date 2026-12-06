@@ -98,4 +98,8 @@ export class AppAttestWeb extends WebPlugin implements AppAttestPlugin {
     localStorage.removeItem(STORAGE_KEY);
     return { success: true };
   }
+
+  async getPluginVersion(): Promise<{ version: string }> {
+    return { version: 'web' };
+  }
 }

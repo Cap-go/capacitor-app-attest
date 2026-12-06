@@ -16,9 +16,11 @@ public class AppAttestPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "createAssertion", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "storeKeyId", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getStoredKeyId", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "clearStoredKeyId", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "clearStoredKeyId", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "getPluginVersion", returnType: CAPPluginReturnPromise)
     ]
 
+    private let pluginVersion: String = "9.0.0"
     private let implementation = AppAttest()
 
     @objc func isSupported(_ call: CAPPluginCall) {
@@ -205,6 +207,10 @@ public class AppAttestPlugin: CAPPlugin, CAPBridgedPlugin {
             throw AppAttestError.missingKeyId
         }
         return keyId
+    }
+
+    @objc func getPluginVersion(_ call: CAPPluginCall) {
+        call.resolve(["version": self.pluginVersion])
     }
 
     private func challenge(from call: CAPPluginCall) throws -> String {

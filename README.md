@@ -406,6 +406,7 @@ Assertion payload from app to backend:
 * [`storeKeyId(...)`](#storekeyid)
 * [`getStoredKeyId()`](#getstoredkeyid)
 * [`clearStoredKeyId()`](#clearstoredkeyid)
+* [`getPluginVersion()`](#getpluginversion)
 * [Interfaces](#interfaces)
 * [Type Aliases](#type-aliases)
 
@@ -592,6 +593,29 @@ clearStoredKeyId() => Promise<OperationResult>
 Clears stored/prepared key identifiers.
 
 **Returns:** <code>Promise&lt;<a href="#operationresult">OperationResult</a>&gt;</code>
+
+--------------------
+
+
+### getPluginVersion()
+
+```typescript
+getPluginVersion() => Promise<{ version: string; }>
+```
+
+Get the native Capacitor plugin version.
+
+On web, resolves with `{ version: 'web' }`.
+
+On a native binary built before this method existed (9.1.0), the call rejects with
+code `UNIMPLEMENTED`: treat that as a plugin version older than 9.1.0.
+A binary without this plugin also rejects with `UNIMPLEMENTED`, so check
+`Capacitor.isPluginAvailable('AppAttest')` first: when it returns `false`, the
+binary has no plugin version and every AppAttest method fails.
+
+**Returns:** <code>Promise&lt;{ version: string; }&gt;</code>
+
+**Since:** 9.1.0
 
 --------------------
 
