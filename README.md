@@ -406,6 +406,7 @@ Assertion payload from app to backend:
 * [`storeKeyId(...)`](#storekeyid)
 * [`getStoredKeyId()`](#getstoredkeyid)
 * [`clearStoredKeyId()`](#clearstoredkeyid)
+* [`getPluginVersion()`](#getpluginversion)
 * [Interfaces](#interfaces)
 * [Type Aliases](#type-aliases)
 
@@ -592,6 +593,21 @@ clearStoredKeyId() => Promise<OperationResult>
 Clears stored/prepared key identifiers.
 
 **Returns:** <code>Promise&lt;<a href="#operationresult">OperationResult</a>&gt;</code>
+
+--------------------
+
+
+### getPluginVersion()
+
+```typescript
+getPluginVersion() => Promise<{ version: string; }>
+```
+
+Get the native Capacitor plugin version.
+
+**Returns:** <code>Promise&lt;{ version: string; }&gt;</code>
+
+**Since:** 9.0.0
 
 --------------------
 

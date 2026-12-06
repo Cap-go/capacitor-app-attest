@@ -109,6 +109,14 @@ export interface AppAttestPlugin {
    * Clears stored/prepared key identifiers.
    */
   clearStoredKeyId(): Promise<OperationResult>;
+
+  /**
+   * Get the native Capacitor plugin version.
+   *
+   * @returns Promise that resolves with the plugin version
+   * @since 9.0.0
+   */
+  getPluginVersion(): Promise<{ version: string }>;
 }
 
 export interface IsSupportedResult {

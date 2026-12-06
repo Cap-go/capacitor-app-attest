@@ -22,6 +22,7 @@ public class AppAttestPlugin extends Plugin {
     private static final String CONFIG_CLOUD_PROJECT_NUMBER = "cloudProjectNumber";
     private static final String DEFAULT_ANDROID_KEY_ID = "android-standard-integrity";
 
+    private final String pluginVersion = "9.0.0";
     private final AppAttest implementation = new AppAttest();
     private final Map<String, StandardIntegrityManager.StandardIntegrityTokenProvider> tokenProviders = new ConcurrentHashMap<>();
 
@@ -320,5 +321,16 @@ public class AppAttestPlugin extends Plugin {
     @FunctionalInterface
     private interface ProviderReadyCallback {
         void onReady(StandardIntegrityManager.StandardIntegrityTokenProvider provider);
+    }
+
+    @PluginMethod
+    public void getPluginVersion(final PluginCall call) {
+        try {
+            final JSObject ret = new JSObject();
+            ret.put("version", this.pluginVersion);
+            call.resolve(ret);
+        } catch (final Exception e) {
+            call.reject("Could not get plugin version", e);
+        }
     }
 }
