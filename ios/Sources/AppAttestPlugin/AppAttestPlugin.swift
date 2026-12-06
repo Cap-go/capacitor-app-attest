@@ -20,7 +20,7 @@ public class AppAttestPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "getPluginVersion", returnType: CAPPluginReturnPromise)
     ]
 
-    private let pluginVersion: String = "9.0.0"
+    private let pluginVersion: String = "9.1.0"
     private let implementation = AppAttest()
 
     @objc func isSupported(_ call: CAPPluginCall) {

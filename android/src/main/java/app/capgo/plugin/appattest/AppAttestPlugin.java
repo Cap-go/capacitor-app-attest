@@ -22,7 +22,7 @@ public class AppAttestPlugin extends Plugin {
     private static final String CONFIG_CLOUD_PROJECT_NUMBER = "cloudProjectNumber";
     private static final String DEFAULT_ANDROID_KEY_ID = "android-standard-integrity";
 
-    private final String pluginVersion = "9.0.0";
+    private final String pluginVersion = "9.1.0";
     private final AppAttest implementation = new AppAttest();
     private final Map<String, StandardIntegrityManager.StandardIntegrityTokenProvider> tokenProviders = new ConcurrentHashMap<>();
 
