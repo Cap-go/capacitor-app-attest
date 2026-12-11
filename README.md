@@ -394,6 +394,25 @@ Assertion payload from app to backend:
 
 ## API
 
+<!-- capgo-related-plugins:start -->
+## Related Capgo Plugins
+
+### Looking for a smaller, single-purpose plugin?
+
+If you only need one isolated capability from this plugin without the full feature set:
+
+- [`@capgo/capacitor-device-integrity`](https://github.com/Cap-go/capacitor-device-integrity) ([docs](https://capgo.app/docs/plugins/device-integrity/)) — Focused alternative if you only need iOS App Attest & DeviceCheck + Android Play Integrity Standard API & Widevine DRM fingerprint (`getCapabilities`, `getWidevineFingerprint`, `createAttestation`, `createAssertion`, `getDeviceCheckToken`). Slim, fraud-signals-oriented API focused directly on integrity signals (`getWidevineFingerprint`, `prepareAttestation`, `createAttestation`, `createAssertion`, `getDeviceCheckToken`) when you manage key IDs yourself.
+
+### Complementary Capgo plugins
+
+- [`@capgo/capacitor-is-root`](https://github.com/Cap-go/capacitor-is-root) ([docs](https://capgo.app/docs/plugins/is-root/)) — On-device root/jailbreak, Magisk/SU binary, and emulator heuristics. Client-side heuristics; combine with server-verified `capacitor-app-attest` or `capacitor-device-integrity` for defense-in-depth.
+- [`@capgo/capacitor-mock-location-detector`](https://github.com/Cap-go/capacitor-mock-location-detector) ([docs](https://capgo.app/docs/plugins/mock-location-detector/)) — Simulated GPS location and spoofing developer-tooling detection. Focused on GPS spoofing integrity rather than app/device binary attestation.
+- [`@capgo/capacitor-recaptcha`](https://github.com/Cap-go/capacitor-recaptcha) ([docs](https://capgo.app/docs/plugins/recaptcha/)) — Google reCAPTCHA & reCAPTCHA Enterprise anti-bot tokens. Adds user/bot risk scoring alongside hardware attestation.
+- [`@capgo/capacitor-verisoul`](https://github.com/Cap-go/capacitor-verisoul) ([docs](https://capgo.app/docs/plugins/verisoul/)) — Verisoul managed behavioral & device fraud-prevention sessions. Turnkey third-party fraud platform alternative to rolling your own backend verification with `capacitor-app-attest`.
+- [`@capgo/capacitor-firebase`](https://github.com/Cap-go/capacitor-firebase) ([docs](https://capgo.app/docs/plugins/firebase-app/)) — Direct Apple App Attest & Google Play Integrity attestation without Firebase App Check (`@capgo/capacitor-firebase-app-check`). Use when verifying attestation tokens directly on your own backend.
+
+<!-- capgo-related-plugins:end -->
+
 <docgen-index>
 
 * [`isSupported()`](#issupported)
