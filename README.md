@@ -392,8 +392,6 @@ Assertion payload from app to backend:
 - Log verification failures with reason codes; never silently accept failures.
 - Do not use this plugin as a replacement for auth/session controls, use it as an additional trust signal.
 
-## API
-
 <!-- capgo-related-plugins:start -->
 ## Related Capgo Plugins
 
@@ -412,6 +410,8 @@ If you only need one isolated capability from this plugin without the full featu
 - [`@capgo/capacitor-firebase`](https://github.com/Cap-go/capacitor-firebase) ([docs](https://capgo.app/docs/plugins/firebase-app/)) — Direct Apple App Attest & Google Play Integrity attestation without Firebase App Check (`@capgo/capacitor-firebase-app-check`). Use when verifying attestation tokens directly on your own backend.
 
 <!-- capgo-related-plugins:end -->
+
+## API
 
 <docgen-index>
 
