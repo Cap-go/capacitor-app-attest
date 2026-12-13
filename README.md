@@ -408,7 +408,6 @@ If you only need one isolated capability from this plugin without the full featu
 - [`@capgo/capacitor-recaptcha`](https://github.com/Cap-go/capacitor-recaptcha) ([docs](https://capgo.app/docs/plugins/recaptcha/)) — Google reCAPTCHA & reCAPTCHA Enterprise anti-bot tokens. Adds user/bot risk scoring alongside hardware attestation.
 - [`@capgo/capacitor-verisoul`](https://github.com/Cap-go/capacitor-verisoul) ([docs](https://capgo.app/docs/plugins/verisoul/)) — Verisoul managed behavioral & device fraud-prevention sessions. Turnkey third-party fraud platform alternative to rolling your own backend verification with `capacitor-app-attest`.
 - [`@capgo/capacitor-firebase`](https://github.com/Cap-go/capacitor-firebase) ([docs](https://capgo.app/docs/plugins/firebase-app/)) — Direct Apple App Attest & Google Play Integrity attestation without Firebase App Check (`@capgo/capacitor-firebase-app-check`). Use when verifying attestation tokens directly on your own backend.
-
 <!-- capgo-related-plugins:end -->
 
 ## API
